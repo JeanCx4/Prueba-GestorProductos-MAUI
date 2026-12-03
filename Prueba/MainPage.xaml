@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Prueba.MainPage"
+             Title="Gestor de Productos">
+
+    <Grid RowDefinitions="Auto,*" Padding="0">
+        <Label Grid.Row="0"
+               Text="GESTOR DE PRODUCTOS Y CATEGORÍAS"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"
+               Padding="10"
+               BackgroundColor="#512BD4"
+               VerticalOptions="Center"/>
+
+        <Grid Grid.Row="1" Padding="10" RowDefinitions="Auto,*">
+            <Label Text="Selecciona una categoría para ver sus productos"
+                   FontSize="14"
+                   TextColor="#666666"
+                   Margin="0,0,0,10"/>
+
+            <CollectionView Grid.Row="1"
+                           x:Name="categoriasCollectionView"
+                           SelectionMode="Single"
+                           SelectionChangedCommand="{Binding CategoriaSeleccionadaCommand}"
+                           SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference categoriasCollectionView}}">
+                <CollectionView.ItemsSource>
+                    <Binding Path="Categorias" />
+                </CollectionView.ItemsSource>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Padding="0,5" Spacing="5">
+                            <Frame BorderColor="#512BD4" CornerRadius="10" Padding="15" HasShadow="True" BackgroundColor="#F5F5F5">
+                                <StackLayout Spacing="8">
+                                    <Label Text="{Binding Nombre}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#512BD4"/>
+                                    <Label Text="{Binding Descripcion}" 
+                                           FontSize="13" 
+                                           TextColor="#666666"/>
+                                    <Label Text="{Binding FechaCreacion, StringFormat='Creado: {0:dd/MM/yyyy}'}" 
+                                           FontSize="11" 
+                                           TextColor="#999999"/>
+                                </StackLayout>
+                            </Frame>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+
+</ContentPage>
+

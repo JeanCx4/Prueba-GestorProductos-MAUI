@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Prueba.Pages.ProductosPage"
+             Title="Productos">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        <Label Grid.Row="0" 
+               Text="{Binding CategoriaNombre}" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               TextColor="#512BD4"
+               Margin="0,0,0,10"/>
+
+        <CollectionView Grid.Row="1"
+                       x:Name="productosCollectionView">
+            <CollectionView.ItemsSource>
+                <Binding Path="Productos" />
+            </CollectionView.ItemsSource>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Padding="10" Spacing="5">
+                        <Frame BorderColor="#512BD4" CornerRadius="10" Padding="10" HasShadow="True">
+                            <StackLayout Spacing="5">
+                                <Label Text="{Binding Nombre}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#512BD4"/>
+                                <Label Text="{Binding Descripcion}" 
+                                       FontSize="14" 
+                                       TextColor="#666666"/>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <StackLayout Spacing="3">
+                                        <Label Text="Precio" FontSize="12" TextColor="#999999" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Precio, StringFormat='${0:F2}'}" 
+                                               FontSize="16" 
+                                               TextColor="#2E7D32"
+                                               FontAttributes="Bold"/>
+                                    </StackLayout>
+                                    <StackLayout Grid.Column="1" Spacing="3">
+                                        <Label Text="Stock" FontSize="12" TextColor="#999999" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Stock, StringFormat='Unidades: {0}'}" 
+                                               FontSize="14" 
+                                               TextColor="#1976D2"/>
+                                    </StackLayout>
+                                </Grid>
+                                <Label Text="{Binding FechaCreacion, StringFormat='Creado: {0:dd/MM/yyyy HH:mm}'}" 
+                                       FontSize="11" 
+                                       TextColor="#999999"/>
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                Text="+ Nuevo Producto"
+                Command="{Binding AbrirFormularioProductoCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                Padding="10"/>
+    </Grid>
+
+</ContentPage>
