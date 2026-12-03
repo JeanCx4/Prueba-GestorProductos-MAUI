@@ -13,7 +13,6 @@ public class ProductosViewModel
     public ObservableCollection<Producto> Productos { get; set; }
     public string CategoriaNombre { get; set; }
     public ICommand CargarProductosCommand { get; }
-    public ICommand AbrirFormularioProductoCommand { get; }
 
     public ProductosViewModel(Categoria categoria)
     {
@@ -21,9 +20,7 @@ public class ProductosViewModel
         _categoria = categoria;
         CategoriaNombre = categoria.Nombre ?? "Productos";
         Productos = new ObservableCollection<Producto>();
-
         CargarProductosCommand = new Command(async () => await CargarProductos());
-        AbrirFormularioProductoCommand = new Command(async () => await AbrirFormulario());
     }
 
     private async Task CargarProductos()
@@ -39,12 +36,7 @@ public class ProductosViewModel
         }
         catch (Exception ex)
         {
-            await Application.Current!.MainPage!.DisplayAlert("Error", ex.Message, "OK");
+            await Application.Current!.MainPage!.DisplayAlert("Error", $"Error al cargar productos: {ex.Message}", "OK");
         }
-    }
-
-    private async Task AbrirFormulario()
-    {
-        await Application.Current!.MainPage!.DisplayAlert("Info", "Funcionalidad en desarrollo", "OK");
     }
 }

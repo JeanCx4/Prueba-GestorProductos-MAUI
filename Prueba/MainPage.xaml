@@ -2,55 +2,68 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Prueba.MainPage"
-             Title="Gestor de Productos">
+             Title="Gestor de Productos"
+             BackgroundColor="#1E1E1E">
 
-    <Grid RowDefinitions="Auto,*" Padding="0">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="10" VerticalOptions="Fill">
         <Label Grid.Row="0"
                Text="GESTOR DE PRODUCTOS Y CATEGORÍAS"
-               FontSize="20"
+               FontSize="18"
                FontAttributes="Bold"
                TextColor="White"
-               Padding="10"
-               BackgroundColor="#512BD4"
-               VerticalOptions="Center"/>
+               Padding="12"
+               BackgroundColor="#512BD4" />
 
-        <Grid Grid.Row="1" Padding="10" RowDefinitions="Auto,*">
-            <Label Text="Selecciona una categoría para ver sus productos"
-                   FontSize="14"
-                   TextColor="#666666"
-                   Margin="0,0,0,10"/>
+        <VerticalStackLayout Grid.Row="1" Spacing="6">
+            <Entry x:Name="NombreCategoriaEntry"
+                   Placeholder="Nueva categoría (ej. Hogar)"
+                   PlaceholderColor="#B0B0B0"
+                   TextColor="White"
+                   BackgroundColor="#2D2D2D" />
+            <Entry x:Name="DescripcionCategoriaEntry"
+                   Placeholder="Descripción"
+                   PlaceholderColor="#B0B0B0"
+                   TextColor="White"
+                   BackgroundColor="#2D2D2D" />
+            <Button Text="Agregar Categoría"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    Clicked="OnAgregarCategoriaClicked" />
+        </VerticalStackLayout>
 
-            <CollectionView Grid.Row="1"
-                           x:Name="categoriasCollectionView"
-                           SelectionMode="Single"
-                           SelectionChangedCommand="{Binding CategoriaSeleccionadaCommand}"
-                           SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference categoriasCollectionView}}">
-                <CollectionView.ItemsSource>
-                    <Binding Path="Categorias" />
-                </CollectionView.ItemsSource>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <StackLayout Padding="0,5" Spacing="5">
-                            <Frame BorderColor="#512BD4" CornerRadius="10" Padding="15" HasShadow="True" BackgroundColor="#F5F5F5">
-                                <StackLayout Spacing="8">
-                                    <Label Text="{Binding Nombre}" 
-                                           FontSize="18" 
-                                           FontAttributes="Bold" 
-                                           TextColor="#512BD4"/>
-                                    <Label Text="{Binding Descripcion}" 
-                                           FontSize="13" 
-                                           TextColor="#666666"/>
-                                    <Label Text="{Binding FechaCreacion, StringFormat='Creado: {0:dd/MM/yyyy}'}" 
-                                           FontSize="11" 
-                                           TextColor="#999999"/>
-                                </StackLayout>
-                            </Frame>
-                        </StackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Grid>
+        <CollectionView Grid.Row="2"
+                        x:Name="categoriasCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnCategoriaSeleccionada"
+                        VerticalOptions="Fill"
+                        MinimumHeightRequest="220">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#7C5DFA"
+                            StrokeThickness="1"
+                            Padding="12"
+                            BackgroundColor="#2A2A2A">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" TextColor="#B39DDB" />
+                                <Label Text="{Binding Descripcion}" FontSize="13" TextColor="#E0E0E0" />
+                                <Label Text="{Binding FechaCreacion, StringFormat='Creado: {0:dd/MM/yyyy}'}" FontSize="11" TextColor="#A0A0A0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Eliminar"
+                                    BackgroundColor="#C62828"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEliminarCategoriaClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
     </Grid>
 
 </ContentPage>
-

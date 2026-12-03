@@ -67,12 +67,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Pages\CategoriasPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
+	  <MauiXaml Update="Pages\DetallesPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\ProductosPage.xaml">
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Pages\DetallesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
+	  </None>
 	</ItemGroup>
 
 </Project>

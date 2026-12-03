@@ -18,7 +18,7 @@ namespace Prueba
 
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "prueba.db3");
             builder.Services.AddSingleton(new BaseDatos(dbPath));
-
+    
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
